@@ -1,8 +1,10 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 
-import { useExternalBridge } from 'cozy-external-bridge-container'
 import flag from 'cozy-flags'
 
+import OpenChat from '@/components/OpenChat'
+import { buildChatUrl } from '@/helpers/appData'
 import { useLoginUrl } from '@/hooks/useLoginUrl'
 
 const Wrapper = () => {
@@ -23,18 +25,26 @@ const LoginWrapper = () => {
   return <App url={url} />
 }
 
-const App = ({ url }) => {
-  const { isReady, urlToLoad } = useExternalBridge(url)
+// Twake Chat opens at its own URL, never in a frame: links to this app are
+// redirected there, deep link included. The flagship app opens that other
+// origin in its in-app browser
+// Still on screen after it: the flagship app opened the chat in its in-app
+// browser, or the page did not leave
+const STILL_HERE_MS = 1500
 
-  // We can not return null if bridge is not ready because to setup
-  // the bridge we need iframe HTML element
-  return (
-    <iframe
-      id="embeddedApp"
-      src={isReady ? urlToLoad : null}
-      allow="microphone; clipboard-read; clipboard-write"
-    ></iframe>
-  )
+const App = ({ url }) => {
+  const location = useLocation()
+  const chatUrl = buildChatUrl(url, location)
+  const [isStillHere, setIsStillHere] = useState(false)
+
+  useEffect(() => {
+    if (!chatUrl) return undefined
+    window.location.replace(chatUrl)
+    const timer = setTimeout(() => setIsStillHere(true), STILL_HERE_MS)
+    return () => clearTimeout(timer)
+  }, [chatUrl])
+
+  return isStillHere ? <OpenChat href={chatUrl} /> : null
 }
 
 export default Wrapper
