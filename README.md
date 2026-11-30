@@ -2,7 +2,7 @@
 
 ## What is it
 
-cozy-twakechat is a container app that embeds [Twake Chat](https://github.com/linagora/twake-on-matrix) app. It is a very basic app displaying the cozy-bar and an iframe. By leveraging [cozy-external-bridge](https://github.com/cozy/cozy-libs/tree/master/packages/cozy-external-bridge), it allows history syncing from Twake Chat and exposes APIs to Twake Chat.
+cozy-twakechat is the Twake Chat app of the Twake Workplace. Twake Chat runs at its own URL: the `chat.embedded-app-url` flag, or, without it, the chat of the organization (`chat-<orgId>.tc-apps.<domain>`). This app opens it in its place, never in a frame, a link to `#/bridge/<path>` opening that page; the flagship app opens it in its in-app browser. With standalone apps (`apps.enable-standalone-apps`), the home and the bar open the flag URL directly (`standalone` manifest). Only http(s) URLs are opened.
 
 ## Install
 

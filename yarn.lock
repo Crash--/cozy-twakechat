@@ -6670,23 +6670,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"cozy-external-bridge-container@npm:^1.3.0":
-  version: 1.3.0
-  resolution: "cozy-external-bridge-container@npm:1.3.0"
-  dependencies:
-    comlink: "npm:4.4.1"
-  peerDependencies:
-    cozy-client: ">=58.4.0"
-    cozy-dataproxy-lib: ">=4.0.0"
-    cozy-flags: ">=4.7.0"
-    cozy-minilog: ">=3.10.0"
-    react: ">=16.12.0"
-    react-dom: ">=16.12.0"
-    react-router-dom: ">=6.14.2"
-  checksum: 10c0/65542feceadf4491c955657efe306f9ae35d2b3d3ee8d1d529d6012f46d6cc1664587e12480795a251f0f11af74b1811c9cc1b0db83a7a23fe001d9978decfeb
-  languageName: node
-  linkType: hard
-
 "cozy-flags@npm:^4.9.1":
   version: 4.9.1
   resolution: "cozy-flags@npm:4.9.1"
@@ -13183,7 +13166,6 @@ __metadata:
     cozy-client: "npm:^62.3.0"
     cozy-dataproxy-lib: "npm:^4.15.5"
     cozy-device-helper: "npm:^4.0.3"
-    cozy-external-bridge-container: "npm:^1.3.0"
     cozy-flags: "npm:^4.9.1"
     cozy-intent: "npm:^2.31.1"
     cozy-interapp: "npm:^0.24.2"

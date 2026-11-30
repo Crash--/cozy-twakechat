@@ -12,8 +12,7 @@ import { buildAppUrl } from '@/helpers/appData'
 import {
   getFreshLoginParams,
   isFreshLogin,
-  cleanFreshLoginUrl,
-  buildFreshLoginUrl
+  cleanFreshLoginUrl
 } from '@/helpers/freshLogin'
 import { fetchInstanceOrgId, getInstanceDomain } from '@/helpers/instanceData'
 
@@ -32,7 +31,9 @@ const getLoginUrl = async ({ appUrl, apiLoginUrl }) => {
   if (isFreshLogin({ freshLoginParams })) {
     log.info('🔵 Fresh login')
     cleanFreshLoginUrl()
-    return buildFreshLoginUrl({ freshLoginParams, appUrl })
+    // The token of the login service was for the Flutter client: Twake Chat
+    // signs in through the SSO itself
+    return appUrl.toString()
   } else {
     log.info('🔵 Not fresh login')
     const isAuthenticated = await fetchAuthStatus({ apiLoginUrl })

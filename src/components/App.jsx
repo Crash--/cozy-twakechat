@@ -1,8 +1,9 @@
-import React from 'react'
+import React, { useEffect } from 'react'
+import { useLocation } from 'react-router-dom'
 
-import { useExternalBridge } from 'cozy-external-bridge-container'
 import flag from 'cozy-flags'
 
+import { buildChatUrl } from '@/helpers/appData'
 import { useLoginUrl } from '@/hooks/useLoginUrl'
 
 const Wrapper = () => {
@@ -23,18 +24,18 @@ const LoginWrapper = () => {
   return <App url={url} />
 }
 
+// Twake Chat opens at its own URL, never in a frame: links to this app are
+// redirected there, deep link included. The flagship app opens that other
+// origin in its in-app browser
 const App = ({ url }) => {
-  const { isReady, urlToLoad } = useExternalBridge(url)
+  const location = useLocation()
+  const chatUrl = buildChatUrl(url, location)
 
-  // We can not return null if bridge is not ready because to setup
-  // the bridge we need iframe HTML element
-  return (
-    <iframe
-      id="embeddedApp"
-      src={isReady ? urlToLoad : null}
-      allow="microphone; clipboard-read; clipboard-write"
-    ></iframe>
-  )
+  useEffect(() => {
+    if (chatUrl) window.location.replace(chatUrl)
+  }, [chatUrl])
+
+  return null
 }
 
 export default Wrapper
